@@ -1,0 +1,19 @@
+<script src="https://cdn.tailwindcss.com"></script>
+
+<h1>Books</h1>
+<a href="/create">Add Book</a>
+<a href="/logout">Logout</a>
+
+<ul>
+  <% books.forEach(book => { %>
+    <li>
+      <%= book.title %> - <%= book.author %>
+
+      <a href="/edit/<%= book._id %>">Edit</a>
+
+      <form action="/<%= book._id %>?_method=DELETE" method="POST">
+        <button>Delete</button>
+      </form>
+    </li>
+  <% }) %>
+</ul>
